@@ -462,7 +462,9 @@ button {
   white-space: nowrap;
 }
 button:hover:not(:disabled) { background: var(--accent-strong); }
-button:disabled { background: var(--raised); color: var(--faint); cursor: not-allowed; border-color: var(--border); }
+button:disabled,
+button[aria-disabled="true"] { background: var(--raised); color: var(--faint); cursor: not-allowed; border-color: var(--border); }
+button[aria-disabled="true"]:hover { background: var(--raised); }
 button.ghost {
   background: transparent;
   color: var(--muted);
@@ -528,12 +530,15 @@ body.dense .dropzone { padding: 12px; margin-bottom: 12px; }
   transition: border-color 0.15s ease, opacity 0.15s ease;
 }
 .step.done { border-color: var(--accent); }
-/* Nur optisch zurueckgenommen: Checkboxen und Knopf sperrt das Template selbst
-   (disabled/aria-disabled), damit ein blockierter Schritt lesbar bleibt statt
-   zu verschwinden (EIP-T-100). */
-.step.blocked { opacity: 0.6; }
+/* Gesperrt wirkt nur auf die Bedienelemente (Auswahlzeilen, Knopf), nicht auf
+   Text: eine pauschale opacity traf zuvor auch den Pflichthinweis (Art. 13
+   DSGVO) und die Antwortoptionen und drueckte deren Kontrast unter WCAG AA
+   (EIP-T-113). Checkboxen und Knopf sperrt weiterhin das Template selbst
+   (disabled/aria-disabled, EIP-T-100). */
 .step.blocked .rows,
 .step.blocked #vote-button { cursor: not-allowed; }
+.step.blocked .choice { background: var(--raised); }
+.step.blocked .choice:hover { background: var(--raised); }
 @keyframes step-flash {
   0%, 100% { box-shadow: var(--shadow-sm); }
   30% { box-shadow: 0 0 0 3px var(--accent); }
